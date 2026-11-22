@@ -104,3 +104,12 @@ is the reverse: it saves the changes from `Mu-Silicium/` back.
 27 October 2026: `uefi/apply.sh`'s steps, run on a checkout of Mu-Silicium at `BASE`, give the same tree as the earlier redwood
 port, with the HakiOS pictures, vendor and log line in it. **The firmware has not been built or started with these changes yet**:
 the build needs the vendor's drivers of a phone (above). The pictures are in the format and sizes of Silicium's own.
+
+## U-Boot (from upstream, not used by surya yet)
+
+Upstream's `oosexgang/hakios-uefi` moved to a U-Boot based loader starter: `u-boot/` (the loader started by U-Boot, its
+USB recovery transport and image commands), `platform/` (board profiles; none exist upstream yet) and
+`docs/porting-a-board.md` (the SD-card boot path and how a board is added). They are here, merged in, but nothing
+of surya's build uses them: surya's UEFI is still the Mu-Silicium one above (`apply.sh`, `hakios.patch`,
+`files/.../XnuLoader.c`), which upstream's own `main` no longer carries. A U-Boot profile for surya would be new work
+(`<profile-root>/xiaomi/surya/u-boot/files/`, a defconfig for the SM7150 and the SD/MMC and FAT support it needs).
